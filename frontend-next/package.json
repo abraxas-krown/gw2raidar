@@ -1,7 +1,7 @@
 {
   "name": "gw2raidar-frontend-next",
   "private": true,
-  "version": "0.1.0",
+  "version": "3.2.0",
   "description": "The GW2 Raidar frontend: React + TypeScript, built with Rsbuild.",
   "type": "module",
   "engines": {
