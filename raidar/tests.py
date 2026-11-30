@@ -1,8 +1,7 @@
 """The contract between the backend and the frontend (docs/frontend-api.md).
 
-The frontend (frontend/, served by nginx) is a static shell plus the JSON API; these check the parts of that
-contract the frontend depends on, so either side can change without breaking the other. The frontend's own
-build has its tests in frontend/test_build.py.
+The frontend (frontend-next/, served by nginx) is a static shell plus the JSON API; these check the parts of that
+contract the frontend depends on, so either side can change without breaking the other.
 """
 from django.contrib.auth.models import User
 from django.test import Client, TestCase, override_settings
@@ -21,7 +20,7 @@ PAGE_URLS = ['/', '/info-help', '/encounters/2', '/encounter/doesnotexist', '/gl
 
 class PageTests(TestCase):
     def test_page_urls_are_not_served_by_django(self):
-        # nginx serves them (docker/nginx.conf); Django only answers the API
+        # nginx serves them (docker/nginx-next.conf); Django only answers the API
         for url in PAGE_URLS:
             self.assertEqual(Client().get(url).status_code, 404, url)
 
@@ -44,7 +43,7 @@ class APITests(TestCase):
 
     @override_settings(ASSETS_URL='https://cdn.example/assets/')
     def test_site_images_are_frontend_assets(self):
-        # the API names the frontend's images by their path in frontend/assets/, under ASSETS_URL
+        # the API names the frontend's images by their path in frontend-next/public/assets/, under ASSETS_URL
         buffs = Client().get('/bootstrap.json').json()['buffs']
         self.assertEqual(buffs['might']['icon'], 'https://cdn.example/assets/img/buff/might.png')
 

@@ -1,6 +1,6 @@
 /*
  * The site's base: the parts of UIkit's base and of the site's own styles that apply to plain elements, with
- * the values the current site's compiled CSS has (frontend/assets/css/raidar.css). Component styles live next
+ * the values the original site's compiled CSS had. Component styles live next
  * to their components (*.module.css); the few global classes are in utilities.css.
  */
 @layer reset, base, components, utilities;

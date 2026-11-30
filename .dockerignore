@@ -3,6 +3,5 @@ db.sqlite3
 *.pyc
 __pycache__
 staticfiles
-frontend/dist
 frontend-next/node_modules
 frontend-next/dist

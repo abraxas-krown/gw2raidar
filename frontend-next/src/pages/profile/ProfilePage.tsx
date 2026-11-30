@@ -1,4 +1,4 @@
-// The Personal Stats page (frontend/src/partials/profile.html): for an era and an encounter the user has played,
+// The Personal Stats page: for an era and an encounter the user has played,
 // how much they were up, and per archetype the specialisations they played: how often, how long they were
 // downed or dead, and their DPS against everyone's, with a graph of it over their encounters.
 // URL: /profile[/<era>]

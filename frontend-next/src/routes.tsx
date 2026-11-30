@@ -1,5 +1,4 @@
-// The pages and their URLs: the same URLs as the current frontend (frontend/assets/router.js), so the page
-// locations in docker/nginx-next.conf (and docker/nginx.conf) serve this app's shell for them.
+// The pages and their URLs: the page locations in docker/nginx-next.conf serve this app's shell for them.
 //
 //   /                                         Help for guests, Release notes for users
 //   /<name>[/<no>]                            encounters, leaderboards, profile, uploads, account, register, login,

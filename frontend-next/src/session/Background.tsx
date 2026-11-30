@@ -1,4 +1,4 @@
-// What runs on every page while the app is open (the current frontend's script.js does the same):
+// What runs on every page while the app is open (the original frontend's script.js did the same):
 // - log files dropped anywhere on the page are uploaded (signed-in users), and the Upload page shows them;
 // - every 30 seconds, poll.json tells what became of the uploads, and whether the backend has a new version, in
 //   which case the page reloads after a countdown.

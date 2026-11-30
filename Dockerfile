@@ -2,7 +2,6 @@
 #   app            Django/gunicorn (the `web` and `worker` services): the JSON API and upload processing
 #   frontend-next  nginx (the `frontend-next` service): the frontend built from frontend-next/ (Rsbuild, React),
 #                  proxying the rest to `web`
-# The original frontend (frontend/, Ractive) is deprecated: kept in the repository, but no longer built here.
 # `frontend-next` is the last stage, so a plain `docker build .` makes the nginx image; use `--target app` for Django.
 
 # Elite Insights CLI (the log parser), taken from its own image, built from our fork

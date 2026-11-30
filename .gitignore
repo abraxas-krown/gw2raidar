@@ -33,6 +33,3 @@
 .DS_Store
 pyraidar
 *.iml
-
-# the built frontend (`python frontend/build.py`)
-/frontend/dist

@@ -1,4 +1,4 @@
-// Filtering, sorting and paging the encounter list (encountersFiltered, encounterPages in frontend/assets/script.js)
+// Filtering, sorting and paging the encounter list (the original frontend's encountersFiltered, encounterPages)
 import type { EncounterRow } from '../../api/types';
 import type { EncounterFilter, SortProp } from '../../lib/settings';
 

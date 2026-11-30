@@ -1,4 +1,4 @@
-// Number, time and date formatting, as the current frontend's helpers (frontend/assets/script.js) do it.
+// Number, time and date formatting, as the original frontend's helpers did it.
 
 const twoDigits = (n: number) => (n < 10 ? '0' + n : String(n));
 

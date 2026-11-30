@@ -1,4 +1,4 @@
-// The Contact Us page (frontend/src/partials/info_contact.html): a message to the site's team by email. A link
+// The Contact Us page: a message to the site's team by email. A link
 // can fill in the subject (the encounter page's "Found an error?").
 import * as React from 'react';
 import { useMutation } from '@tanstack/react-query';

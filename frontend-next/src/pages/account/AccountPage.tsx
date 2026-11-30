@@ -1,4 +1,4 @@
-// The Account page (frontend/src/partials/account.html): on the left, tabs for the percentile colours, the
+// The Account page: on the left, tabs for the percentile colours, the
 // password, the email, linking another GW2 account and privacy; on the right, the user and their linked accounts
 import * as React from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';

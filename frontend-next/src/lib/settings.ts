@@ -1,5 +1,5 @@
-// The user's display settings, kept in localStorage under "settings" with the same shape the current frontend
-// uses (frontend/assets/script.js), so on the same origin both frontends share them.
+// The user's display settings, kept in localStorage under "settings" with the same shape the original frontend
+// used, so on the same origin both frontends share them.
 import { createStore, useStore } from './store';
 import type { Palette } from './percentiles';
 

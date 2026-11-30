@@ -1,7 +1,7 @@
 """Converts the combat replay data of an Elite Insights JSON log into raidar's own replay format.
 
 The replay is stored with the encounter (``Encounter.replay_diskname()``) and shown on the encounter page's
-Replay tab (``views.replay``, ``frontend/assets/replay.js``). It is a
+Replay tab (``views.replay``; the player is ``frontend-next/src/pages/encounter/Replay/``). It is a
 snapshot in the site's own terms, so that a stored replay keeps its meaning whatever later versions of EI
 write: this module is the only place that reads EI's replay fields. Like ``adapter``, it has no Django imports.
 
@@ -66,7 +66,7 @@ and readers take the target with the most health data for the boss.
 
 Positions are game world coordinates, so they are independent of EI's map images and pixel sizes. The map of
 each boss is the site's own: ``replay_maps.json`` in this package lists, per boss, the image (a file in
-``frontend/assets/img/replay``, or null for a boss without one), the world rectangle it shows
+``frontend-next/public/assets/img/replay``, or null for a boss without one), the world rectangle it shows
 (``world``: minX, minY, maxX, maxY) and the image's size; the replay only names its boss.
 
 "arena" (version 4) is EI's own map images over time, as EI names them: its image urls, "" where EI shows none
@@ -93,7 +93,7 @@ FORMAT_VERSION = 5
 MAPS_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "replay_maps.json")
 # Where the images named in replay_maps.json are (the frontend serves them under img/replay/)
 IMAGES_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                          "frontend", "assets", "img", "replay")
+                          "frontend-next", "public", "assets", "img", "replay")
 
 # EI draws every map with its longer side this many pixels long (CombatReplayMap.GetPixelMapSize)
 EI_MAP_PIXELS = 750

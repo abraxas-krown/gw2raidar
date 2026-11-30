@@ -1,9 +1,7 @@
 # frontend-next
 
-The GW2 Raidar frontend: React and TypeScript, built with [Rsbuild](https://rsbuild.rs). It replaces the original
-frontend (`../frontend`, Ractive), which is deprecated: left in the repository untouched, but no longer built or
-deployed. It talks to the Django backend through the JSON API ([docs/frontend-api.md](../docs/frontend-api.md)). It shares no files with `../frontend`: the
-images are a copy, and nothing here imports from there.
+The GW2 Raidar frontend: React and TypeScript, built with [Rsbuild](https://rsbuild.rs). It talks to the Django
+backend through the JSON API ([docs/frontend-api.md](../docs/frontend-api.md)).
 
 ## Status
 
@@ -17,7 +15,7 @@ Every page of the current frontend is ported, with its look:
 - **Global Stats**, **Leaderboards** and **Personal Stats** (with the graph of a stat over the user's encounters)
 - **Upload** (dropping log files anywhere on the site works too) and **Account**
 - the info pages: Help, Release Notes, Contact Us, About Us, API, and Framework (which shows this frontend's own
-  building blocks, where the current site showed UIkit's)
+  building blocks, where the original site showed UIkit's)
 
 While a user is signed in, the app polls for processed uploads every 30 seconds, and reloads when the backend has
 a new version (`session/Background.tsx`), as the current frontend does.
@@ -77,7 +75,7 @@ images under `dist/assets/img/`, and the shell is `dist/index.html`.
 ## Styles
 
 Plain CSS with CSS Modules (`*.module.css` next to each component), native nesting, and `@layer` for the global
-files. There is no Sass and no UIkit. The current site's Sass variables are custom properties in
+files. There is no Sass and no UIkit. The original site's Sass variables are custom properties in
 [src/styles/tokens.css](src/styles/tokens.css), with the values its compiled CSS has. The UIkit patterns the pages
 use (buttons, badges, cards, tabs, tables, tooltips, dropdowns) are rebuilt in the components' own styles.
 

@@ -1,4 +1,4 @@
-// The Upload page (frontend/src/partials/uploads.html): the category and tags new uploads get, the uploads of
+// The Upload page: the category and tags new uploads get, the uploads of
 // this visit and their state, and a file input (dropping files anywhere on the site works too)
 import * as React from 'react';
 import { useNavigate } from 'react-router';

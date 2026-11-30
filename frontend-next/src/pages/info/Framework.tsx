@@ -1,5 +1,5 @@
-// The Framework page (frontend/src/partials/info_framework.html): the site's building blocks on one page, for
-// whoever works on its look. The current site showed UIkit's; this shows this frontend's own.
+// The Framework page: the site's building blocks on one page, for whoever works on its look. The original site
+// showed UIkit's; this shows this frontend's own.
 import * as React from 'react';
 import { usePercentile } from '../../lib/usePercentile';
 import { Badge, Button, ButtonGroup, Card, FieldLabel, Icon, Input, ModeTag, PlayerName, Select, badgeClass } from '../../ui/controls';
