@@ -43,7 +43,7 @@ one before moving the pin:
 1. **New bosses.** Encounters EI added or renumbered (their `LogID`s, under `LogLogic/`) need an entry in
    `analyser/bosses.py`, or their logs are rejected as unsupported.
 2. **New or changed maps.** Replays use the site's own map of each boss: the images in
-   `frontend/assets/img/replay/`, listed in `eiparser/replay_maps.json`. Both are taken from EI: the image
+   `frontend-next/public/assets/img/replay/`, listed in `eiparser/replay_maps.json`. Both are taken from EI: the image
    (`ParserHelpers/Images/LogImages.cs`, the `CombatReplay...` constants) and the world rectangle and size of
    the boss's `CombatReplayMap` (in its `GetCombatMapInternal`).
    Add maps for new bosses, and update the image, `world` and `size` of any boss whose map changed. While a
@@ -76,9 +76,6 @@ bundles under `/app/` and `/assets/`) and passes everything else to `web` (`dock
 pages, and is not meant to be reached directly: it has no page URLs. `frontend-next` and `web`/`worker` are two
 targets of the same Dockerfile but share nothing: the `frontend-next` image is built from `frontend-next/` alone,
 so either side can be deployed on its own.
-
-The original frontend (`frontend/`, Ractive) is deprecated: the folder is kept, but it is no longer built, published
-or deployed. If the domain was pointed at the old `frontend` service, point it at `frontend-next` instead.
 
 Files are kept on two volumes:
 
@@ -303,7 +300,7 @@ STATIC_ROOT = '/var/www/apps/gw2r-test/static/'
 ```
 
 This setup predates the separate frontend and is no longer complete: Django no longer serves the pages.
-Apache would also have to serve the built frontend (see "The frontend" below and `docker/nginx.conf`), and
+Apache would also have to serve the built frontend (see "The frontend" below and `docker/nginx-next.conf`), and
 the frontend is built for the site root, not a prefix like `/gw2r-test/`.
 
 
@@ -326,9 +323,6 @@ The frontend (React, Rsbuild) is [`frontend-next/`](frontend-next/README.md): a 
 talking to the JSON API in `raidar/urls_api.py`, described in `docs/frontend-api.md`. Django has no part in
 building or serving it. `npm run build` in `frontend-next/` writes it to `frontend-next/dist/`; the Docker
 image's `frontend-next` stage does this.
-
-(The original Ractive frontend, [`frontend/`](frontend/README.md), is deprecated: it stays in the repository
-but is no longer built or deployed. `docker/nginx.conf` is its nginx configuration.)
 
 A web server serves it, which in Compose is the `frontend-next` service (`docker/nginx-next.conf`):
 - for each page URL, `dist/index.html` with `Cache-Control: no-cache`;

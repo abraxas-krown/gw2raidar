@@ -1,4 +1,4 @@
-// The Help page (frontend/src/partials/info_help.html): the text, with a menu of its sections that stays in view
+// The Help page: the text, with a menu of its sections that stays in view
 // on wider screens and marks the section being read
 import * as React from 'react';
 import { cx } from '../../ui/controls';

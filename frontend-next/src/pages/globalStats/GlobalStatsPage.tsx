@@ -1,4 +1,4 @@
-// The Global Stats page (frontend/src/partials/global_stats.html): for an era and an encounter (or a kind of
+// The Global Stats page: for an era and an encounter (or a kind of
 // encounter), the full group's duration, DPS and damage received, then each archetype's specialisations: their
 // DPS and their top boons, at the percentiles chosen to compare.
 // URL: /global_stats[/<era>][/area-<id> | /<kind name>] (also under /api/global_stats…)

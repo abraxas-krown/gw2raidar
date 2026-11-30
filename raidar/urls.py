@@ -6,7 +6,7 @@ import importlib
 from . import urls_api
 
 # Django is the backend only: the JSON API, downloads, the admin and Django's own pages. The page URLs and
-# the static files are served by the frontend's nginx (docker/nginx.conf); see docs/frontend-api.md.
+# the static files are served by the frontend's nginx (docker/nginx-next.conf); see docs/frontend-api.md.
 urlpatterns = urls_api.urlpatterns + [
     re_path(r'^robots.txt$', TemplateView.as_view(template_name='raidar/robots.txt'), name="robots"),
 ]

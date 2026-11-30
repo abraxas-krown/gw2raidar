@@ -1,4 +1,4 @@
-// The Release Notes page (frontend/src/partials/info_releasenotes.html)
+// The Release Notes page
 import { formatDate } from '../../lib/format';
 import { useBootstrap } from '../../session/SessionProvider';
 import styles from './Info.module.css';

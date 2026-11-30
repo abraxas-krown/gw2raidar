@@ -1,4 +1,4 @@
-// The API page (frontend/src/partials/info_api.html)
+// The API page
 import { useBootstrap } from '../../session/SessionProvider';
 import styles from './Info.module.css';
 

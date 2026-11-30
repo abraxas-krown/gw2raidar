@@ -1,25 +1,21 @@
 # Frontend ↔ backend contract
 
 The frontend is a **static page shell** plus the **JSON API** below. They share nothing else: no
-server-rendered data in the HTML, no Django template logic at runtime. Any frontend (the current Ractive
-one, or a replacement) only needs what is on this page.
+server-rendered data in the HTML, no Django template logic at runtime. Any frontend (the current one,
+`frontend-next/`, or a replacement) only needs what is on this page.
 
-- Backend routes (Django): [`raidar/urls_api.py`](../raidar/urls_api.py). Page URLs and assets (nginx): [`docker/nginx.conf`](../docker/nginx.conf).
-- The frontend is [`frontend/`](../frontend/README.md); Django has no part in building or serving it.
-- The current frontend is [`frontend-next/`](../frontend-next/README.md) (React, Rsbuild); the original one above
-  is deprecated and no longer built or deployed. Its API client is [`frontend-next/src/api/`](../frontend-next/src/api/endpoints.ts),
-  and its page URLs are the same ([`frontend-next/src/routes.tsx`](../frontend-next/src/routes.tsx),
-  [`docker/nginx-next.conf`](../docker/nginx-next.conf)). A change here must work for the current frontend.
-- The Ractive frontend calls the API only through [`frontend/assets/api.js`](../frontend/assets/api.js)
-  (`window.RaidarAPI`). It maps URLs to pages only through [`router.js`](../frontend/assets/router.js) (`window.RaidarRouter`).
+- Backend routes (Django): [`raidar/urls_api.py`](../raidar/urls_api.py). Page URLs and assets (nginx): [`docker/nginx-next.conf`](../docker/nginx-next.conf).
+- The frontend is [`frontend-next/`](../frontend-next/README.md) (React, Rsbuild); Django has no part in building or
+  serving it. It calls the API only through its API client ([`frontend-next/src/api/`](../frontend-next/src/api/endpoints.ts)),
+  and maps URLs to pages in [`frontend-next/src/routes.tsx`](../frontend-next/src/routes.tsx). A change here must keep working for it.
 - [`raidar/tests.py`](../raidar/tests.py) checks the parts of this contract that the frontend depends on.
 
 ## The page shell
 
 Every page URL returns the same HTML, byte for byte, for every user. The response sends `Cache-Control: no-cache`.
-`python frontend/build.py` builds it, with the frontend's assets, into `frontend/dist/`. The web server serves
-it, not Django: in Compose, that's the `frontend` nginx, which also serves `/assets/` and passes everything else
-(`/static/`, the admin's files, included) to Django.
+`npm run build` in `frontend-next/` builds it, with the frontend's assets, into `frontend-next/dist/`. The web server
+serves it, not Django: in Compose, that's the `frontend-next` nginx, which also serves `/assets/` and passes
+everything else (`/static/`, the admin's files, included) to Django.
 
 | Page URL | Page |
 | --- | --- |
@@ -40,7 +36,7 @@ notice an upgrade and reload.
 
 ## Assets
 
-The frontend's assets (scripts, stylesheets, images) are served under `/assets/`, from `frontend/assets/`. The
+The frontend's assets (scripts, stylesheets, images) are served under `/assets/`, from `frontend-next/public/assets/`. The
 API names a few of the frontend's images by URL: boon icons (`img/buff/<code>.png`) and replay maps
 (`img/replay/<file>`), under the backend's `ASSETS_URL` setting (default `/assets/`). A frontend must keep those
 two folders; other buff icons are absolute URLs from Elite Insights.
@@ -78,7 +74,7 @@ two folders; other buff icons are absolute URLs from Elite Insights.
 | --- | --- | --- | --- | --- |
 | `encounters.json` | GET | 401 if not | | `{encounters: [...]}`: the user's encounter list |
 | `encounter/<url_id>.json` | GET | – | | `{encounter: {..., has_report, has_replay, evtc_url?, downloadable?}}`, with names hidden according to the players' privacy settings; **404** `{error}` if there is no such encounter |
-| `replay/<url_id>.json` | GET | – | | The combat replay (see `frontend/assets/replay.js`); 404 if there is none |
+| `replay/<url_id>.json` | GET | – | | The combat replay (its format is defined by `eiparser/replay.py`; the player is `frontend-next/src/pages/encounter/Replay/`); 404 if there is none |
 | `leaderboards.json?kind=&era=` | GET | – | `kind` (boss location index), `era` (id; empty for the latest) | `{leaderboards: {...}}` |
 | `profile[/<era_id>].json` | GET | `{error}` if not | | `{profile: {...}}`: personal stats for an era (the latest by default) |
 | `profile_graph.json` | POST | login | `era`, `area`, `archetype`, `profession`, `elite`, `stat` | `{globals, data, times}` |

@@ -1,4 +1,4 @@
-// The About Us page (frontend/src/partials/info_about.html)
+// The About Us page
 import styles from './Info.module.css';
 
 export function About() {

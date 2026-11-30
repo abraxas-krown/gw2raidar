@@ -1,4 +1,4 @@
-// The Help page's text (frontend/src/partials/info_help.html)
+// The Help page's text
 import { Link } from 'react-router';
 
 export function HelpContent() {

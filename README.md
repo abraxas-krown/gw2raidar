@@ -34,18 +34,7 @@ UI Guidelines
 
 You do not need an account to use the style guide as a reference but creating a Figma account will give you access to exporting assets or duplicate the file to use the prebuilt components.
 
-CSS Quickstart
+Frontend
 -----------
 
-We use [UIkit](https://getuikit.com/docs/introduction) as our base framework which is compiled with our custom CSS.
-
-[SASS](https://getuikit.com/docs/sass) is used to keep the CSS organized and easy to change. The SCSS is in
-`frontend/scss/`; change it, never the compiled `frontend/assets/css/raidar.css`, and rebuild:
-
-```
-pip install libsass
-python frontend/build_css.py          # writes raidar.css
-python frontend/build_css.py --check  # tells whether raidar.css is up to date
-```
-
-See [the frontend's README](frontend/README.md#styles) for how the SCSS is organised.
+The frontend is [`frontend-next/`](frontend-next/README.md) (React, built with Rsbuild). See its README for how to run and build it.

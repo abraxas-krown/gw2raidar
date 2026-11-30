@@ -1,7 +1,7 @@
 /*
- * Design tokens: the Sass settings of the current frontend (frontend/scss/raidar/1-type, 2-colors,
- * 3-percentiles, 4-settings) as custom properties. Values Sass computed (darken(), lighten(), mix()) are written
- * out with the result the current site's compiled CSS has, so the two sites look the same.
+ * Design tokens: the original frontend's Sass settings (type, colors, percentiles, settings) as custom
+ * properties. Values Sass computed (darken(), lighten(), mix()) are written out with the result the original
+ * site's compiled CSS had, so the two sites look the same.
  */
 :root {
   /* ---- type (1-type) */

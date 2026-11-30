@@ -1,4 +1,4 @@
-// The Leaderboards page (frontend/src/partials/leaderboards.html): the ten fastest kills of each boss, for a kind
+// The Leaderboards page: the ten fastest kills of each boss, for a kind
 // of encounter (raids, fractals, …), an era, and a week of it or the whole era. A boss's card shows its top
 // four; chosen, it opens to all ten, with their damage, boons and composition.
 import * as React from 'react';

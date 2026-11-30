@@ -1,5 +1,5 @@
 // Percentiles: the backend's stored percentile points, where a value falls among them, and the colour that
-// shows it (the percentile palettes of frontend/scss/raidar/3-percentiles and 7-percentiles-mixins).
+// shows it (the original site's percentile palettes).
 import * as React from 'react';
 
 export type Palette = 'default' | 'rainbow' | 'colorblind';

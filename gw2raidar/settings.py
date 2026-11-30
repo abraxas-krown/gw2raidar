@@ -166,7 +166,7 @@ DEFAULT_AUTO_FIELD = 'django.db.models.AutoField'
 
 STATIC_ROOT = '/static/'
 STATIC_URL = '/static/'
-# Where the frontend serves its assets (frontend/assets/); the API names some of its images, by URL
+# Where the frontend serves its assets (frontend-next/public/assets/); the API names some of its images, by URL
 # (raidar/assets.py: boon icons, replay maps)
 ASSETS_URL = os.environ.get('ASSETS_URL', '/assets/')
 # Django's own static files: the admin's. The frontend's assets are not Django's (see ASSETS_URL).

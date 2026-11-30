@@ -1,4 +1,4 @@
-// One function per JSON endpoint of docs/frontend-api.md (the same list as frontend/assets/api.js).
+// One function per JSON endpoint of docs/frontend-api.md.
 import { get, post, postWithProgress, type FormFields } from './client';
 import type { Bootstrap, Encounter, EncounterRow, Notification, ReplayData, Session } from './types';
 

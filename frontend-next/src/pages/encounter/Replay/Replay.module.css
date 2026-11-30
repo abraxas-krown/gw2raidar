@@ -1,5 +1,5 @@
 /*
- * The Replay tab (frontend/scss/raidar/8-replay.scss, in plain CSS).
+ * The Replay tab (the original site's replay styles, in plain CSS).
  *
  * The map, players and targets are drawn on a canvas (ReplayCanvas.tsx), which keeps its own copies of some of
  * these colours (COLOURS in model.ts); keep the two in step.
