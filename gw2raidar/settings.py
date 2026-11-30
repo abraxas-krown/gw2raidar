@@ -14,8 +14,8 @@ import os.path
 import importlib.util
 
 VERSION = {
-        'id': '3.1.0',
-        'timestamp': 1794824291,  # date +%s
+        'id': '3.2.0',
+        'timestamp': 1796035358,  # date +%s
         }
 
 # Build paths inside the project like this: os.path.join(BASE_DIR, ...)

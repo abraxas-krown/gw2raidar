@@ -16,6 +16,20 @@ export function ReleaseNotes() {
         {formatDate(version.timestamp)}
       </h4>
       <ul>
+        <li>Registration is now invite-only and no longer requires an email address, with redesigned registration, login and password reset pages</li>
+        <li>You can add, change or remove your email address on the Account page</li>
+        <li>You can now unlink a GW2 account by removing its API key, as long as one key remains</li>
+        <li>Unsuccessful encounters now show how much health the boss had left, in the encounter list and on the encounter page (newly uploaded logs only)</li>
+        <li>Replay now draws boss mechanics, moving platforms and changing arenas (newly uploaded logs only)</li>
+        <li>Equipped buffs are now grouped by type</li>
+        <li>Fixed the display of stacking buffs to use each buff's actual maximum stacks</li>
+        <li>Upgraded the Elite Insights parser to 3.33.1.0</li>
+        <li>Migrated frontend framework to React</li>
+        <li>Removed donations and other obsolete pages</li>
+        <li>Other fixes and improvements</li>
+      </ul>
+      <h4>Version 3.1.0</h4>
+      <ul>
         <li>Added combat replay for encounters, with an animated map of player and boss positions</li>
         <li>Replay shows player and boss health, barrier, boons and conditions, damage, and the boss breakbar</li>
         <li>Replay supports playback speed controls, target locking, a boss target toggle and commander tag indicators</li>
