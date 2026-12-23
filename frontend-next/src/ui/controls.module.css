@@ -214,14 +214,16 @@
   vertical-align: middle;
   white-space: nowrap;
 }
-/* encounter modes: challenge mode (CM) and legendary challenge mode (LCM) */
+/* encounter modes: challenge mode (CM), legendary challenge mode (LCM) and Quick Play (QP) */
 .modeCM,
-.modeLCM {
+.modeLCM,
+.modeQP {
   font-weight: bold;
   color: #fff;
 }
 .modeCM { background: var(--c-mode-cm); }
 .modeLCM { background: var(--c-mode-lcm); }
+.modeQP { background: var(--c-mode-qp); }
 
 /* ---- cards (uk-card uk-card-default, the site's r-panel shade) */
 .card {

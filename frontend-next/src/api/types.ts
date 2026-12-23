@@ -5,7 +5,7 @@
 export interface Area {
   name: string;
   mode?: number;
-  tag?: string | null;  // "CM", "LCM"
+  tag?: string | null;  // "CM", "LCM", "QP"
   icon?: string;
   kind?: number;
   enrage?: number;

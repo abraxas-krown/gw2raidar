@@ -101,7 +101,7 @@ class CategoryListView(generics.ListAPIView):
 class AreaSerializer(serializers.HyperlinkedModelSerializer):
     class Meta:
         model = Area
-        fields = ('id', 'name', 'is_cm', 'is_lcm')
+        fields = ('id', 'name', 'is_cm', 'is_lcm', 'is_qp')
 
 class AreaListView(generics.ListAPIView):
     queryset = Area.objects.all()

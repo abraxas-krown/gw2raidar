@@ -62,6 +62,7 @@ export function Filters({ encounters, filter }: FiltersProps) {
       <div className={styles.filter}>
         <ButtonGroup aria-label="By mode">
           {choice(filter.mode ?? null, 0, 'Normal', v => updateEncounterFilter({ mode: v }))}
+          {choice(filter.mode ?? null, 3, 'QP', v => updateEncounterFilter({ mode: v }), 'Quick Play')}
           {choice(filter.mode ?? null, 1, 'CM', v => updateEncounterFilter({ mode: v }), 'Challenge mode')}
           {choice(filter.mode ?? null, 2, 'LCM', v => updateEncounterFilter({ mode: v }), 'Legendary challenge mode')}
           {choice(filter.mode ?? null, null, 'All', v => updateEncounterFilter({ mode: v }))}

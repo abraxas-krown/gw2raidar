@@ -204,28 +204,29 @@ class UserProfile(models.Model):
 
 class Area(models.Model):
     """A boss in one difficulty mode. Statistics and leaderboards are kept per area, so normal, challenge
-    mode (CM) and LCM of the same boss are separate areas with the same name."""
+    mode (CM), LCM and Quick Play (QP) of the same boss are separate areas with the same name."""
     id = models.IntegerField(primary_key=True)
     name = models.CharField(max_length=64)
-    # At most one of the two is set: an LCM area is not also a CM one
+    # At most one of these is set: an LCM area is not also a CM one
     is_cm = models.BooleanField(default=False)
     is_lcm = models.BooleanField(default=False)
+    is_qp = models.BooleanField(default=False)
 
     @property
     def mode(self):
-        """0 normal, 1 CM, 2 LCM (analyser.bosses.Mode)."""
-        return 2 if self.is_lcm else 1 if self.is_cm else 0
+        """0 normal, 1 CM, 2 LCM, 3 Quick Play (analyser.bosses.Mode)."""
+        return 3 if self.is_qp else 2 if self.is_lcm else 1 if self.is_cm else 0
 
     @property
     def mode_tag(self):
-        return "LCM" if self.is_lcm else "CM" if self.is_cm else ""
+        return "QP" if self.is_qp else "LCM" if self.is_lcm else "CM" if self.is_cm else ""
 
     def __str__(self):
         return ("%s %s" % (self.name, self.mode_tag)).strip()
 
     class Meta:
-        ordering = ("name", "is_lcm", "is_cm")
-        unique_together = ("name", "is_cm", "is_lcm")
+        ordering = ("name", "is_qp", "is_lcm", "is_cm")
+        unique_together = ("name", "is_cm", "is_lcm", "is_qp")
 
 
 class Account(models.Model):

@@ -160,7 +160,8 @@ class Command(BaseCommand):
             boss_health = encounter_dump.get('boss_health')
             upload_val = upload.val
 
-            boss = find_boss(encounter_dump['ei_encounter_id'], encounter_dump['cm'], encounter_dump['legendary_cm'])
+            boss = find_boss(encounter_dump['ei_encounter_id'], encounter_dump['cm'], encounter_dump['legendary_cm'],
+                             encounter_dump.get('quick_play', False))
             area_id = boss.area_id
 
             # A replay is optional: an encounter without one is stored all the same
@@ -185,7 +186,7 @@ class Command(BaseCommand):
 
             area, _ = Area.objects.get_or_create(id=area_id,
                     defaults={"name": boss.base_name, "is_cm": boss.mode == Mode.CM,
-                              "is_lcm": boss.mode == Mode.LEGENDARY_CM})
+                              "is_lcm": boss.mode == Mode.LEGENDARY_CM, "is_qp": boss.mode == Mode.QUICK_PLAY})
 
             status_for = {name: player for name, player in dump['Category']['status']['Player'].items() if 'account' in player}
             account_names = [player['account'] for player in status_for.values()]
