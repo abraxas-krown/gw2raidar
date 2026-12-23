@@ -4,13 +4,23 @@
 #                  proxying the rest to `web`
 # `frontend-next` is the last stage, so a plain `docker build .` makes the nginx image; use `--target app` for Django.
 
-# Elite Insights CLI (the log parser), taken from its own image, built from our fork
-# (https://github.com/abraxas-krown/GW2-Elite-Insights-Parser, its docker/cli/Dockerfile and "Docker CLI image"
-# workflow). The site depends on the structure of EI's JSON output and on its encounter IDs, so the tag is
-# pinned here and changes with the code: pin an image made from one of the fork's git tags, never `latest` or
-# `master`, which move. `--build-arg GW2EI_TAG=...` overrides it for one build. See DEPLOY.md.
+# Elite Insights repository and git tag to build the CLI (the log parser) from: our fork,
+# https://github.com/abraxas-krown/GW2-Elite-Insights-Parser. The site depends on the structure of EI's JSON
+# output and on its encounter IDs, so the tag is pinned here and changes with the code. Pin a git tag, never
+# a branch such as `master`: it moves, and Docker's layer cache would keep building the commit it saw first.
+# `--build-arg GW2EI_TAG=...` (and GW2EI_REPO) override them for one build. See DEPLOY.md.
+ARG GW2EI_REPO=https://github.com/abraxas-krown/GW2-Elite-Insights-Parser.git
 ARG GW2EI_TAG=v3.34.1.0-krown.1
-FROM ghcr.io/abraxas-krown/gw2ei:${GW2EI_TAG} AS gw2ei
+
+# ---- gw2ei: build the Elite Insights CLI from source; only its output (/opt/gw2ei) is copied ----
+FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:10.0 AS gw2ei
+ARG GW2EI_REPO
+ARG GW2EI_TAG
+RUN git clone --depth 1 --branch "$GW2EI_TAG" "$GW2EI_REPO" /src
+WORKDIR /src
+RUN dotnet publish GW2EI.Executables/GW2EI.Applications/GW2EIParserCLI/GW2EIParserCLI.csproj \
+        --configuration Release --output /opt/gw2ei \
+    && test -f /opt/gw2ei/GuildWars2EliteInsights-CLI.dll
 
 # ---- .NET runtime, needed to run the Elite Insights CLI (the log parser); only its files are copied ----
 FROM mcr.microsoft.com/dotnet/runtime:10.0 AS dotnet

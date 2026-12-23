@@ -14,22 +14,18 @@ vulnerabilities with `pip-audit -r requirements.txt`.
 
 ## Upgrading Elite Insights
 
-The Elite Insights CLI comes from its own image, `ghcr.io/abraxas-krown/gw2ei:<tag>`, which the `Dockerfile`
-copies into the app image. It is built from source in our fork,
-[abraxas-krown/GW2-Elite-Insights-Parser](https://github.com/abraxas-krown/GW2-Elite-Insights-Parser)
-(`docker/cli/Dockerfile` there), by its "Docker CLI image" workflow:
+The `Dockerfile` builds the Elite Insights CLI from source (its `gw2ei` stage): it clones a git tag of our fork,
+[abraxas-krown/GW2-Elite-Insights-Parser](https://github.com/abraxas-krown/GW2-Elite-Insights-Parser),
+runs `dotnet publish` on the CLI project and copies the output into the app image. The fork itself has nothing
+Docker-specific, so it stays close to upstream.
 
-| Pushed to the fork        | Image tags                             |
-|---------------------------|----------------------------------------|
-| `master`                  | `latest`, `master`, `sha-<commit>`     |
-| git tag `v3.33.0.0-krown.1` | `v3.33.0.0-krown.1`, `sha-<commit>`  |
+Pin a git tag, never a branch: `master` moves with every push to the fork, so the site would change without a
+commit here, and Docker's layer cache would keep building whichever commit it cloned first. To release a new
+EI build: tag the fork's commit (`git tag v3.33.0.0-krown.1 && git push origin v3.33.0.0-krown.1`), then move
+the pin. Don't move or reuse a tag once it is pushed.
 
-Pin a git tag's image. A git tag's image is never replaced (the workflow refuses), so it always means the same
-build; `latest` and `master` move with every push to the fork, so the site would change without a commit here.
-To release a new EI build: tag the fork's commit (`git tag v3.33.0.0-krown.1 && git push origin
-v3.33.0.0-krown.1`), wait for its "Docker CLI image" run, then move the pin.
-
-Which tag the app uses is `GW2EI_TAG`:
+The repository comes from `GW2EI_REPO` (the fork by default), so a build can use upstream or another fork with
+`--build-arg GW2EI_REPO=...`. Which tag the app uses is `GW2EI_TAG`:
 
 - pinned in the `Dockerfile` (`ARG GW2EI_TAG=...`), so it changes with the code and is reviewed with it;
 - overridden for every GitHub build by the repository variable `GW2EI_TAG`, when set (Settings → Secrets and

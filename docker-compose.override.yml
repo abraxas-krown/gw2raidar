@@ -16,6 +16,7 @@ services:
       target: app
       args:
         - GW2EI_TAG   # passed on only when set in the shell or .env; else the Dockerfile's pin
+        - GW2EI_REPO  # likewise; else the fork
     pull_policy: build
 
   worker:
@@ -24,4 +25,5 @@ services:
       target: app
       args:
         - GW2EI_TAG   # passed on only when set in the shell or .env; else the Dockerfile's pin
+        - GW2EI_REPO  # likewise; else the fork
     pull_policy: build
