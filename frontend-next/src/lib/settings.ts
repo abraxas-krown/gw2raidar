@@ -7,7 +7,7 @@ export type SortProp = 'area' | 'started_at' | 'duration' | 'character' | 'accou
 
 export interface EncounterFilter {
   success: boolean | null;
-  mode?: number | null;           // 0 normal, 1 CM, 2 LCM; null for all
+  mode?: number | null;           // 0 normal, 1 CM, 2 LCM, 3 Quick Play; null for all
   area?: string | null;
   character?: string | null;
   account?: string | null;

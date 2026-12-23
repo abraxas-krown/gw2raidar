@@ -6,9 +6,10 @@ the areas the site knows about.
 
 Area IDs:
   * encounters that predate the EI switch keep their original area ID (the
-    ArcDPS boss ID), with challenge mode at ``+ 0xFF0000``;
+    ArcDPS boss ID), with challenge mode at ``+ 0xFF0000``, LCM at ``+ 0xFE0000``
+    and Quick Play at ``+ 0xFD0000``;
   * encounters added since use the EI encounter ID, with challenge mode at
-    ``+ 0x1000000`` and LCM at ``+ 0x2000000``.
+    ``+ 0x1000000``, LCM at ``+ 0x2000000`` and Quick Play at ``+ 0x3000000``.
 """
 from enum import IntEnum
 
@@ -36,11 +37,17 @@ class Mode(IntEnum):
     NORMAL = 0
     CM = 1
     LEGENDARY_CM = 2
+    QUICK_PLAY = 3
 
 
 # Short tag shown next to the name of an encounter
-MODE_TAGS = {Mode.NORMAL: "", Mode.CM: "CM", Mode.LEGENDARY_CM: "LCM"}
-MODE_SUFFIXES = {Mode.CM: " (CM)", Mode.LEGENDARY_CM: " (LCM)"}
+MODE_TAGS = {Mode.NORMAL: "", Mode.CM: "CM", Mode.LEGENDARY_CM: "LCM", Mode.QUICK_PLAY: "QP"}
+MODE_SUFFIXES = {Mode.CM: " (CM)", Mode.LEGENDARY_CM: " (LCM)", Mode.QUICK_PLAY: " (QP)"}
+# Kinds of encounter that have a Quick Play area
+QUICK_PLAY_KINDS = (Kind.STRIKE,)
+# Area ID offsets of the modes: for legacy (ArcDPS-ID based) areas, and for EI-ID based ones
+_LEGACY_MODE_OFFSETS = {Mode.CM: 0xFF0000, Mode.LEGENDARY_CM: 0xFE0000, Mode.QUICK_PLAY: 0xFD0000}
+_MODE_OFFSETS = {Mode.CM: 0x1000000, Mode.LEGENDARY_CM: 0x2000000, Mode.QUICK_PLAY: 0x3000000}
 # Suffix area names stored before the mode flags existed may still carry
 OLD_LCM_SUFFIX = " (Legendary CM)"
 
@@ -63,13 +70,12 @@ class Metric:
 
 
 def mode_area_id(area_id, mode):
-    """Area ID of the CM / LCM variant of an encounter."""
+    """Area ID of the CM / LCM / Quick Play variant of an encounter."""
     if mode == Mode.NORMAL:
         return area_id
-    if area_id < 0x10000:
-        # legacy ArcDPS-ID based areas
-        return area_id + (0xFF0000 if mode == Mode.CM else 0xFE0000)
-    return area_id + (0x1000000 if mode == Mode.CM else 0x2000000)
+    # legacy ArcDPS-ID based areas have small IDs
+    offsets = _LEGACY_MODE_OFFSETS if area_id < 0x10000 else _MODE_OFFSETS
+    return area_id + offsets[mode]
 
 
 class Boss:
@@ -321,6 +327,8 @@ for _boss in BASE_BOSSES:
             BOSS_ARRAY.append(_boss.variant(Mode.CM))
         if _boss.has_legendary_cm:
             BOSS_ARRAY.append(_boss.variant(Mode.LEGENDARY_CM))
+        if _boss.kind in QUICK_PLAY_KINDS:
+            BOSS_ARRAY.append(_boss.variant(Mode.QUICK_PLAY))
 
 BOSSES = {boss.area_id: boss for boss in BOSS_ARRAY}
 IDS = {boss.name: boss.area_id for boss in BOSS_ARRAY}
@@ -348,8 +356,11 @@ class UnsupportedEncounter(Exception):
     pass
 
 
-def find_boss(ei_id, is_cm=False, is_legendary_cm=False):
+def find_boss(ei_id, is_cm=False, is_legendary_cm=False, is_quick_play=False):
     """Returns the Boss entry (in the right difficulty mode) for an EI encounter ID.
+
+    Quick Play is a mode of its own only for normal mode encounters of the QUICK_PLAY_KINDS; elsewhere it is
+    ignored, except in CM-only encounters, which reject it.
 
     Raises UnsupportedEncounter with a user-presentable message otherwise.
     """
@@ -359,15 +370,19 @@ def find_boss(ei_id, is_cm=False, is_legendary_cm=False):
 
     if not base.non_cm_allowed:
         # CM-only encounters live in a single area
-        if not (is_cm or is_legendary_cm):
-            raise UnsupportedEncounter("Only cm encounters allowed for {}".format(base.name))
-        return base
+        if is_cm or is_legendary_cm:
+            return base
+        if is_quick_play:
+            raise UnsupportedEncounter("Quick Play encounters are not supported for {}".format(base.name))
+        raise UnsupportedEncounter("Only cm encounters allowed for {}".format(base.name))
 
     mode = Mode.LEGENDARY_CM if is_legendary_cm else Mode.CM if is_cm else Mode.NORMAL
     if mode == Mode.LEGENDARY_CM and not base.has_legendary_cm:
         mode = Mode.CM
     if mode == Mode.CM and not base.has_cm:
         mode = Mode.NORMAL
+    if mode == Mode.NORMAL and is_quick_play and base.kind in QUICK_PLAY_KINDS:
+        mode = Mode.QUICK_PLAY
     return BOSSES[mode_area_id(base.area_id, mode)]
 
 

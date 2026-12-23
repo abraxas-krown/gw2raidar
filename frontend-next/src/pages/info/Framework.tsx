@@ -54,7 +54,7 @@ export function Framework() {
         <Badge bold tone="success">Success (4:12.345)</Badge>
         <Badge bold tone="danger">Wipe (6:52.345)</Badge>
         <Badge bold>static</Badge>
-        <ModeTag mode="CM" /> <ModeTag mode="LCM" />
+        <ModeTag mode="QP" /> <ModeTag mode="CM" /> <ModeTag mode="LCM" />
       </div>
 
       <h3>Buttons</h3>

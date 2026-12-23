@@ -238,6 +238,7 @@ def global_stats(request, era_id=None, stats_page=None):
             "id": area.id,
             "is_cm": area.is_cm,
             "is_lcm": area.is_lcm,
+            "is_qp": area.is_qp,
         } for area in Area.objects.all()]
 
     try:

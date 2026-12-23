@@ -66,7 +66,7 @@ export function filterEncounters(encounters: EncounterRow[], filter: EncounterFi
   return { rows, any };
 }
 
-// encounters of the same boss are ordered by mode (normal, CM, LCM)
+// encounters of the same boss are ordered by mode (normal, CM, LCM, Quick Play)
 const sortValue = (row: EncounterRow, prop: SortProp) =>
   prop === 'area' ? row.area + '\u0000' + (row.mode || 0) : (row[prop] as string | number | null);
 

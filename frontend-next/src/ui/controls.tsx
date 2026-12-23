@@ -83,11 +83,17 @@ export interface ModeTagProps {
   mode?: string | null;
 }
 
-// The encounter's mode: CM or LCM
+const MODES: Record<string, { className: string | undefined; title: string }> = {
+  CM: { className: styles.modeCM, title: 'Challenge mode' },
+  LCM: { className: styles.modeLCM, title: 'Legendary challenge mode' },
+  QP: { className: styles.modeQP, title: 'Quick Play' },
+};
+
+// The encounter's mode: CM, LCM or QP (Quick Play)
 export function ModeTag({ mode }: ModeTagProps) {
   if (!mode) return null;
-  const modeClass = mode === 'CM' ? styles.modeCM : mode === 'LCM' ? styles.modeLCM : undefined;
-  return <span className={cx(styles.tag, modeClass)}>{mode}</span>;
+  const known = MODES[mode];
+  return <span className={cx(styles.tag, known?.className)} title={known?.title}>{mode}</span>;
 }
 
 export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {

@@ -24,6 +24,9 @@ MAX_PLAYERS = 50
 # (deaths/downs) or that are guesses about boon coverage rather than fight mechanics.
 IGNORED_MECHANICS = frozenset(["Dead", "Downed", "Got up", "Res", "Miss.Qck", "Miss.Alac"])
 
+# Quickplay Boost, Quickplay Morale
+QUICK_PLAY_BUFFS = frozenset([77676, 79492])
+
 
 class EIAdapterException(Exception):
     """The log was parsed by EI but cannot be used by the site; the message is shown to the uploader."""
@@ -325,6 +328,11 @@ def _start_timestamp(log):
         raise EIAdapterException("This log has no usable start time")
 
 
+def is_quick_play(log):
+    """Whether EI lists a Quick Play buff among the instance buffs ([buff ID, stacks, phase index, ...] each)."""
+    return any(buff and buff[0] in QUICK_PLAY_BUFFS for buff in log.get("presentInstanceBuffs") or [])
+
+
 def boss_health(log):
     """The health the main boss (the first main target EI lists for the full fight) had left at the end, in percent,
     or None when EI does not say."""
@@ -413,6 +421,7 @@ def convert(log):
             "boss_health": 0.0 if log.get("success") else boss_health(log),
             "cm": bool(log.get("isCM")),
             "legendary_cm": bool(log.get("isLegendaryCM")),
+            "quick_play": is_quick_play(log),
             "phase_order": [name for _, name, _ in phases],
             "Phase": {name: {
                 "start_tick": phase["start"],
